@@ -43,9 +43,25 @@ The vehicle model utilizes Ackermann steering geometry, realistic tire friction,
 The repository provides two simulation environments with ready-to-run physics, lighting, and camera configurations:
 
 ### 1. City Mat World (`worlds/city_mat.wbt`)
-*Designed for urban autonomous navigation, lane keeping, intersection handling, and road sign detection.*
+*Designed for RoboCup urban autonomous navigation, lane keeping, signalized intersections, traffic sign / AprilTag recognition, and parallel parking.*
 
 ![Webots City Mat Simulation Interface](docs/images/webots_city_mat_gui.png)
+
+**City Environment Highlights:**
+- **Vehicle Platform**: `CitroenCZero` (`wheelbase = 2.55 m`, `length = 3.47 m`, `width = 1.475 m`) with calibrated roof camera (`640 × 540`, `fov = 1.2 rad`, `pitch = 0.25 rad`) for `3.08 m` urban lanes.
+- **20 Far-Side Cantilever Traffic Lights (6 Intersections)**:
+  - Covers all 6 signalized junctions (`mid_center`, `mid_right`, `top_center`, `top_right`, `mid_left`, `bot_center`).
+  - Placed **far-side** (across each intersection facing incoming lanes) so the onboard camera keeps the active signal inside FOV even while stopped at the stop line.
+  - Competition-rule alignment: every pole is set back `0.55 m` outside both white curb lines so the `2.09 m` cantilever arm centers the signal head directly over the `3.08 m` incoming lane (`1.54 m` from curb).
+  - Individually named `DEF TL_* Solid` nodes for easy inspection/adjustment in Webots, driven by one lightweight single-process [`traffic_light_controller`](controllers/traffic_light_controller/traffic_light_controller.py) with conflict-free synchronized `NS`/`EW` phases (`10 s` green, `3 s` yellow, `13 s` red).
+- **10 RoboCup Traffic Signs & AprilTag 36h11 Support**:
+  - Includes `go_straight`, `turn_right`, `turn_left`, `stop`, `crosswalk`, and a dedicated outer-straightaway **`SIGN_BOT_E_PARKING`** zone (`(1.50, -20.67)`) with unobstructed outer shoulder space for parallel parking between two vehicles.
+  - Ships with both visual traffic sign textures (`worlds/textures/signs/`) and matching AprilTag 36h11 marker textures (`worlds/textures/apriltags/`).
+
+```bash
+# Inspect or edit the City Mat world in Webots (paused, no autonomous controller)
+webots --mode=pause worlds/city_mat.wbt
+```
 
 ### 2. Race Track World (`worlds/race.wbt`)
 *Designed for high-speed trajectory tracking, cornering performance, and model predictive control.*
@@ -256,19 +272,25 @@ ros2 topic pub --once /brake_light std_msgs/msg/Bool "{data: true}"
 ├── .gitignore
 ├── README.md                            # Main project documentation
 ├── controllers/
-│   └── my_driver/
-│       ├── my_driver.py                 # Core ROS 2 vehicle controller node
-│       └── README.md                    # Low-level controller technical documentation
+│   ├── my_driver/
+│   │   ├── my_driver.py                 # Core ROS 2 vehicle controller node
+│   │   └── README.md                    # Low-level controller technical documentation
+│   ├── stop_sign_mover/
+│   │   └── stop_sign_mover.py           # Animated start-gate Stop Sign controller (race.wbt)
+│   └── traffic_light_controller/
+│       └── traffic_light_controller.py  # Synchronized 20-light single-process controller (city_mat.wbt)
 ├── docs/
 │   └── images/
 │       ├── city_mat.jpg                 # City Mat world screenshot
 │       └── race.jpg                     # Race Track world screenshot
 └── worlds/
-    ├── city_mat.wbt                     # City Mat simulation world
+    ├── city_mat.wbt                     # City Mat simulation world (20 far-side lights + 10 signs)
     ├── race.wbt                         # Race Track simulation world
     └── textures/
         ├── city_mat.png                 # Ground surface texture for city
-        └── race_track.png               # Ground surface texture for race track
+        ├── race_track.png               # Ground surface texture for race track
+        ├── signs/                       # RoboCup visual traffic sign textures
+        └── apriltags/                   # RoboCup AprilTag 36h11 marker textures
 ```
 
 ---

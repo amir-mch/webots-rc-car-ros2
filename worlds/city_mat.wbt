@@ -2,7 +2,7 @@
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/bmw/BmwX5.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/citroen/CitroenCZero.proto"
 
 WorldInfo {
   info [
@@ -27,8 +27,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation 0.33511884636752975 -0.4051175503889135 -0.8506321938277331 4.74030263388619
-  position -6.816925432393252 -20.192845338363764 12.441230339286411
+  orientation -0.4700803589834335 -0.5967828113503564 0.6502881916310421 4.521861711156807
+  position -18.309363385131903 29.422166455556543 99.9993369809061
   near 0.5
   follow "vehicle"
 }
@@ -66,16 +66,15 @@ DEF MAT_GROUND Solid {
   }
   locked TRUE
 }
-DEF WEBOTS_VEHICLE0 BmwX5 {
-  translation -4.28151 -11.2233 0.32
+DEF WEBOTS_VEHICLE0 CitroenCZero {
+  translation -4.28151 -11.2233 0.35
   rotation 0 0 1 1.5708
-  engineSound ""
+  color 0.85 0.15 0.12
   controller "my_driver"
   sensorsSlotTop [
     Camera {
-      translation 1.2772 0 0.590328
+      translation 0.9 0 0.45
       rotation 0 1 0 0.25
-      name "camera"
       fieldOfView 1.2
       width 640
       height 540
@@ -83,4 +82,2569 @@ DEF WEBOTS_VEHICLE0 BmwX5 {
       far 200
     }
   ]
+}
+DEF TRAFFIC_LIGHTS_MANAGER Robot {
+  translation 0 0 0
+  name "traffic_lights_manager"
+  controller "traffic_light_controller"
+  boundingObject NULL
+  children [
+    DEF TL_MID_CENTER_N Solid {
+      translation -2.330 1.760 0
+      rotation 0 0 1 1.5708
+      name "tl_mid_center_n"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_n_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_n_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_n_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_CENTER_S Solid {
+      translation -9.570 -5.490 0
+      rotation 0 0 1 -1.5708
+      name "tl_mid_center_s"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_s_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_s_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_s_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_CENTER_E Solid {
+      translation -2.330 -5.490 0
+      rotation 0 0 1 0.0000
+      name "tl_mid_center_e"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_e_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_e_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_e_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_CENTER_W Solid {
+      translation -9.570 1.760 0
+      rotation 0 0 1 3.1416
+      name "tl_mid_center_w"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_w_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_w_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_center_w_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_RIGHT_N Solid {
+      translation 13.990 1.760 0
+      rotation 0 0 1 1.5708
+      name "tl_mid_right_n"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_n_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_n_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_n_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_RIGHT_S Solid {
+      translation 6.760 -5.490 0
+      rotation 0 0 1 -1.5708
+      name "tl_mid_right_s"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_s_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_s_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_s_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_RIGHT_E Solid {
+      translation 13.990 -5.490 0
+      rotation 0 0 1 0.0000
+      name "tl_mid_right_e"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_e_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_e_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_e_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_RIGHT_W Solid {
+      translation 6.760 1.760 0
+      rotation 0 0 1 3.1416
+      name "tl_mid_right_w"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_w_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_w_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_right_w_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_TOP_CENTER_N Solid {
+      translation -2.330 19.680 0
+      rotation 0 0 1 1.5708
+      name "tl_top_center_n"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_top_center_n_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_top_center_n_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_top_center_n_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_TOP_CENTER_E Solid {
+      translation -2.330 12.400 0
+      rotation 0 0 1 0.0000
+      name "tl_top_center_e"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_top_center_e_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_top_center_e_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_top_center_e_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_TOP_CENTER_W Solid {
+      translation -9.570 19.680 0
+      rotation 0 0 1 3.1416
+      name "tl_top_center_w"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_top_center_w_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_top_center_w_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_top_center_w_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_TOP_RIGHT_N Solid {
+      translation 13.990 19.680 0
+      rotation 0 0 1 1.5708
+      name "tl_top_right_n"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_top_right_n_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_top_right_n_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_top_right_n_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_TOP_RIGHT_E Solid {
+      translation 13.990 12.400 0
+      rotation 0 0 1 0.0000
+      name "tl_top_right_e"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_top_right_e_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_top_right_e_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_top_right_e_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_TOP_RIGHT_W Solid {
+      translation 6.760 19.680 0
+      rotation 0 0 1 3.1416
+      name "tl_top_right_w"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_top_right_w_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_top_right_w_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_top_right_w_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_LEFT_N Solid {
+      translation -17.870 1.760 0
+      rotation 0 0 1 1.5708
+      name "tl_mid_left_n"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_n_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_n_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_n_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_LEFT_S Solid {
+      translation -25.120 -5.490 0
+      rotation 0 0 1 -1.5708
+      name "tl_mid_left_s"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_s_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_s_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_s_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_MID_LEFT_W Solid {
+      translation -25.120 1.760 0
+      rotation 0 0 1 3.1416
+      name "tl_mid_left_w"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_w_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_w_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_mid_left_w_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_BOT_CENTER_S Solid {
+      translation -9.570 -20.330 0
+      rotation 0 0 1 -1.5708
+      name "tl_bot_center_s"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_s_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_s_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_s_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_BOT_CENTER_E Solid {
+      translation -2.330 -20.330 0
+      rotation 0 0 1 0.0000
+      name "tl_bot_center_e"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_e_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_e_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_e_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    DEF TL_BOT_CENTER_W Solid {
+      translation -9.570 -13.060 0
+      rotation 0 0 1 3.1416
+      name "tl_bot_center_w"
+      boundingObject NULL
+      children [
+        Pose {
+          translation 0 0 1.925
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 3.85
+                radius 0.075
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 1.08 3.77
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.27 0.30
+                roughness 0.5
+                metalness 0.7
+              }
+              geometry Cylinder {
+                height 2.20
+                radius 0.055
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 2.09 3.40
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.10
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.22 0.44 1.12
+              }
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.74
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_w_red"
+          color [ 1 0.05 0.05 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.20 0.03 0.03 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.40
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_w_yellow"
+          color [ 1 0.80 0.0 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.22 0.18 0.02 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+        LED {
+          translation -0.115 2.09 3.06
+          rotation 0 0 1 1.5708
+          name "tl_bot_center_w_green"
+          color [ 0.05 1 0.15 ]
+          children [
+            Pose {
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.03 0.18 0.05 roughness 0.3 metalness 0.0 }
+                  geometry Cylinder { height 0.04 radius 0.13 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+DEF SIGN_MID_CENTER_N_STRAIGHT Solid {
+  translation -1.95 -8.02 0
+  rotation 0 0 1 -1.5708
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/go_straight.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_mid_center_n_straight"
+}
+DEF SIGN_TOP_CENTER_N_RIGHT Solid {
+  translation -1.95 9.85 0
+  rotation 0 0 1 -1.5708
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/turn_right.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_top_center_n_right"
+}
+DEF SIGN_TOP_RIGHT_E_STRAIGHT Solid {
+  translation 4.1 12.02 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/go_straight.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_top_right_e_straight"
+}
+DEF SIGN_MID_RIGHT_W_CROSSWALK Solid {
+  translation 16.5 2.21 0
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/crosswalk.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_mid_right_w_crosswalk"
+}
+DEF SIGN_MID_CENTER_W_STOP Solid {
+  translation 0.22 2.21 0
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/stop.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_mid_center_w_stop"
+}
+DEF SIGN_MID_LEFT_W_RIGHT Solid {
+  translation -15.35 2.21 0
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/turn_right.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_mid_left_w_right"
+}
+DEF SIGN_MID_CENTER_E_STOP Solid {
+  translation -12.18 -5.85 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/stop.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_mid_center_e_stop"
+}
+DEF SIGN_MID_LEFT_S_CROSSWALK Solid {
+  translation -25.58 4.38 0
+  rotation 0 0 1 1.5708
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/crosswalk.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_mid_left_s_crosswalk"
+}
+DEF SIGN_BOT_CENTER_S_LEFT Solid {
+  translation -10.01 -10.44 0
+  rotation 0 0 1 1.5708
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/turn_left.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_bot_center_s_left"
+}
+DEF SIGN_BOT_E_PARKING Solid {
+  translation 1.5 -20.67 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 0.425
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.58
+            roughness 0.5
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 0.85
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/signs/parking.png"
+              ]
+            }
+            roughness 0.55
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.85 0.85
+          }
+        }
+      ]
+    }
+  ]
+  name "sign_bot_e_parking"
 }

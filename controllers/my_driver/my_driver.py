@@ -33,8 +33,10 @@ Subscriptions:
 Publications:
   - /camera_raw   (sensor_msgs/msg/Image) : Roof camera live feed (640x540 bgr8)
   - /motor_status (std_msgs/msg/Int8)     : Motor state (0 = Stopped, 1 = Running)
+  - /wheel_speed  (std_msgs/msg/Float32)  : Actual vehicle speed in km/h
 """
 
+import math
 import os
 import sys
 
@@ -57,7 +59,7 @@ import numpy as np
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
 from sensor_msgs.msg import Image
-from std_msgs.msg import Bool, Int8, Int16, String
+from std_msgs.msg import Bool, Float32, Int8, Int16, String
 from vehicle import Driver
 
 # Patch Webots R2025a upstream binding bug if wb_driver_set_indicator is invoked instead of wbu_driver_set_indicator
@@ -87,7 +89,7 @@ class WebotsRCControllerNode(Node):
     ROS 2 Controller node replicating the physical ESP32 RC car actuator interface in Webots.
     """
     # Actuator limits & scaling factors
-    MAX_STEERING_ANGLE = 0.5   # radians (~28.6 degrees physical wheel lock)
+    MAX_STEERING_ANGLE = 0.55  # radians (~31.5 deg; Ackermann inner wheel = 0.629 rad <= 0.631 rad lock)
     MAX_KMH = 50.0             # km/h corresponding to 500 RPM
     MAX_RPM = 500.0            # Max RPM from real robot controller
 
@@ -123,8 +125,10 @@ class WebotsRCControllerNode(Node):
         # 2. ROS 2 Publishers
         self.camera_pub = self.create_publisher(Image, '/camera_raw', 10)
         self.status_pub = self.create_publisher(Int8, '/motor_status', qos_best_effort)
+        self.wheel_speed_pub = self.create_publisher(Float32, '/wheel_speed', qos_best_effort)
         self.get_logger().info("Publishing camera on: /camera_raw")
         self.get_logger().info("Publishing motor status on: /motor_status")
+        self.get_logger().info("Publishing wheel speed on: /wheel_speed (Float32 km/h)")
 
         # 3. ROS 2 Subscribers (Matching Real Robot micro-ROS interface)
         self.servo_sub = self.create_subscription(
@@ -305,14 +309,21 @@ class WebotsRCControllerNode(Node):
             self.stop_motor()
             return
 
-        # Release brakes when moving
-        self.driver.setBrakeIntensity(0.0)
-
         target_kmh = (clamped_rpm / self.MAX_RPM) * self.MAX_KMH
         self.current_kmh = target_kmh
         self.is_running = True
 
-        self.driver.setCruisingSpeed(target_kmh)
+        # In Webots Driver, setBrakeIntensity only takes effect in TORQUE mode (setThrottle(0.0));
+        # setCruisingSpeed overrides braking with gentle ~1.5 m/s^2 coasting.
+        raw_spd = self.driver.getCurrentSpeed()
+        actual_kmh = float(raw_spd) if (raw_spd is not None and math.isfinite(raw_spd)) else 0.0
+        if target_kmh >= 0.0 and (actual_kmh - target_kmh) > 3.0:
+            brake_val = min(0.42, (actual_kmh - target_kmh) / 22.0)
+            self.driver.setThrottle(0.0)
+            self.driver.setBrakeIntensity(brake_val)
+        else:
+            self.driver.setBrakeIntensity(0.0)
+            self.driver.setCruisingSpeed(target_kmh)
         direction_str = "FORWARD" if target_kmh > 0 else "BACKWARD"
         self.get_logger().info(
             f"[Motor] RPM: {clamped_rpm:+6.1f} -> Speed: {target_kmh:+5.1f} km/h ({direction_str})"
@@ -368,6 +379,14 @@ class WebotsRCControllerNode(Node):
             status_msg.data = 1 if self.is_running else 0
             self.status_pub.publish(status_msg)
 
+    def publish_wheel_speed(self):
+        """Publishes actual vehicle speed in km/h on /wheel_speed."""
+        raw_spd = self.driver.getCurrentSpeed()
+        spd_kmh = float(raw_spd) if (raw_spd is not None and math.isfinite(raw_spd)) else 0.0
+        spd_msg = Float32()
+        spd_msg.data = spd_kmh
+        self.wheel_speed_pub.publish(spd_msg)
+
 
 def main(args=None):
     rclpy.init(args=args)
@@ -380,6 +399,7 @@ def main(args=None):
         while driver.step() != -1 and rclpy.ok():
             node.publish_frame()
             node.publish_status()
+            node.publish_wheel_speed()
             rclpy.spin_once(node, timeout_sec=0)
     except KeyboardInterrupt:
         pass
